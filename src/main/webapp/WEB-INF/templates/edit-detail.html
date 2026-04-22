@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit detail</title>
+</head>
+<body>
+    <h2>Form chi tiet</h2>
+    <div th:if="${errorMess}">
+        <span th:text="${errorMess}"></span>
+    </div>
+
+    <form th:object="${dish}" th:action="@{/bai3/edit/save}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <div>
+            <label for="dishName">Tên món ăn:</label>
+            <input type="text" th:field="*{name}" id="dishName" />
+        </div>
+
+        <div>
+            <label for="price">Giá món ăn:</label>
+            <input type="number" th:field="*{price}" id="price" />
+        </div>
+
+        <div>
+            <label for="status">Trạng thái:</label>
+            <input type="text" th:field="*{isAvailable}" id="status" />
+        </div>
+
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

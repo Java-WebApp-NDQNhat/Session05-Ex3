@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dish List</title>
+</head>
+<body>
+<h2>Dish List</h2>
+<div th:if="${errorMessage}">
+    <p th:text="${errorMessage}" style="color: red;"></p>
+</div>
+<table>
+    <thead>
+        <tr>
+            <td>ID</td>
+            <td>Name</td>
+            <td>Price</td>
+            <td>Is Available</td>
+            <td>Action</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="dish : ${dishes}">
+            <td th:text="${dish.id()}"></td>
+            <td th:text="${dish.name()}"></td>
+            <td th:text="${dish.price()}"></td>
+<!--            <td>-->
+<!--                <span th:if="${dish.isAvailable()}">Còn hàng</span>-->
+<!--                <span th:unless="${dish.isAvailable()}">Hết hàng</span>-->
+<!--            </td>-->
+            <td th:text="${dish.isAvailable()}"></td>
+            <td>
+                <a th:href="@{/bai3/edit/{id}(id=${dish.id()})}">Chi tiết</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>
